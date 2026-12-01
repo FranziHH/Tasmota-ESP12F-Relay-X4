@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - Support for ESP32-S31
 - TasMesh keep known nodes reachable when MeshBroker is run again (#25352)
 - Extend command `GPIO` with more different display options
+- ESP8266 WebUI HTTP/1.1 keep-alive with `#define USE_WEBSERVER_KEEPALIVE`, disabled by default
 
 ### Breaking Changed
 
@@ -18,6 +19,7 @@ All notable changes to this project will be documented in this file.
 - ESP32 compile NimBLE lib only when needed (#25330)
 - Modify command args in settings.json for upload port
 - GPIO pin definitions for new camera models
+- BLE EQ3-TRV handle button and wheel events (#25358)
 
 
 ### Fixed
