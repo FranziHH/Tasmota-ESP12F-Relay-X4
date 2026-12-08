@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - Extend command `GPIO` with more different display options
 - ESP8266 WebUI HTTP/1.1 keep-alive with `#define USE_WEBSERVER_KEEPALIVE`, disabled by default (#25363)
 - Range Extender allow Ethernet as the uplink on ESP32, add command `RgxEthernet 0/1` (#25354)
+- Optional filesystem favicon `/favicon.ico` with `#define USE_CUSTOM_FAVICON` (#25385)
 
 ### Breaking Changed
 
@@ -43,7 +44,9 @@ All notable changes to this project will be documented in this file.
 - MiEL HVAC temperatures below 0 C wrapping to about 127 C (#25368)
 - MQTT 3.1.1 connection kept open after a short TCP write, causing broker `malformed packet` (#25364)
 - QPC settings erase did not remove LastKnownGood file
-- Berry `tasmota.yield()` not feeding the watchdog and timeout lost after a nested Berry call
+- Berry `tasmota.yield()` not feeding the watchdog and timeout lost after a nested Berry call (#25377)
+- MQTT connect waiting the full `MqttTimeout` after a short CONNECT write (#25387)
+- ESP32 initial I2C timeout on restart (#25384)
 
 ### Removed
 

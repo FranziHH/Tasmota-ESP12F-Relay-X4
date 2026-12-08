@@ -63,10 +63,18 @@ const uint16_t HTTP_OTA_RESTART_RECONNECT_TIME = 10000;  // milliseconds - Allow
 #include "TasmotaWebServer.h"
 #include <DNSServer.h>
 
-#ifdef USE_UNISHOX_COMPRESSION
-  #include "./html_compressed/HTTP_HEADER1_ES6.h"
+#if defined(USE_CUSTOM_FAVICON) && defined(USE_UFILESYS)
+  #ifdef USE_UNISHOX_COMPRESSION
+    #include "./html_compressed/HTTP_HEADER1_FAVICON_ES6.h"
+  #else
+    #include "./html_uncompressed/HTTP_HEADER1_FAVICON_ES6.h"
+  #endif
 #else
-  #include "./html_uncompressed/HTTP_HEADER1_ES6.h"
+  #ifdef USE_UNISHOX_COMPRESSION
+    #include "./html_compressed/HTTP_HEADER1_ES6.h"
+  #else
+    #include "./html_uncompressed/HTTP_HEADER1_ES6.h"
+  #endif
 #endif
 
 const char HTTP_SCRIPT_COUNTER[] PROGMEM =
@@ -4033,11 +4041,13 @@ void HandleHttpCommand(void) {
     char* line;
     size_t len;
     while (GetLog(TasmotaGlobal.templog_level, &index, &line, &len)) {
-      // [14:49:36.123 MQTT: stat/wemos5/RESULT = {"POWER":"OFF"}] > [{"POWER":"OFF"}]
+      // '14:49:36.123 MQT: stat/wemos5/RESULT = {"POWER":"OFF"}' > '{"POWER":"OFF"}'
       char* JSON = (char*)memchr(line, '{', len);
-      if (JSON) {  // Is it a JSON message (and not only [15:26:08 MQT: stat/wemos5/POWER = O])
+      if (JSON) {  // Is it a JSON message (and not only '15:26:08 MQT: stat/wemos5/POWER = O')
+        size_t JSONofs = JSON - line;
+        if (len < JSONofs + 3) { continue; }  // GHSA-7vxx-659p-gvh7: '{' too close to end of line (e.g. 'RSL: x = {') - avoid unsigned underflow
         if (cflg) { WSContentSend_P(PSTR(",")); }
-        uint32_t JSONlen = len - (JSON - line) -3;
+        uint32_t JSONlen = len - JSONofs -3;
         for( ++JSON ; JSONlen && JSON[JSONlen] != '}' ; JSONlen-- );
         WSContentSend(JSON, JSONlen);
         cflg = true;
