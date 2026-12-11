@@ -115,7 +115,7 @@ The latter links can be used for OTA upgrades too like ``OtaUrl https://ota.tasm
 
 [Complete list](BUILDS.md) of available feature and sensors.
 
-## Changelog v16.0.0.7
+## Changelog v16.0.0.8
 ### Added
 - Support for ESP32-S31
 - Heap Map optional feature fur detailed memory usage at boot [#25186](https://github.com/arendst/Tasmota/issues/25186)
@@ -150,9 +150,10 @@ The latter links can be used for OTA upgrades too like ``OtaUrl https://ota.tasm
 - Matter lights Level Control MinLevel 1 and On/Off behavior aligned with Matter 1.6.1 [#25279](https://github.com/arendst/Tasmota/issues/25279)
 
 ### Changed
-- ESP8266 platform update from 2026.09.00 to 2026.11.00 [#25097](https://github.com/arendst/Tasmota/issues/25097)
-- ESP32 Platform from 2026.09.50 to 2026.11.51, Framework (Arduino Core) from v3.3.12 to v3.3.12-3 and IDF v5.5.5 [#25275](https://github.com/arendst/Tasmota/issues/25275)
+- ESP8266 platform update from 2026.09.00 to 2026.12.00 [#25395](https://github.com/arendst/Tasmota/issues/25395)
+- ESP32 Platform from 2026.09.50 to 2026.12.50, Framework (Arduino Core) from v3.3.12 to v3.3.12-3 and IDF v5.5.5 [#25395](https://github.com/arendst/Tasmota/issues/25395)
 - JPEGDEC library from v1.8.4 to v1.8.5 [#25282](https://github.com/arendst/Tasmota/issues/25282)
+- GPIOViewer from v1.7.0 to v1.8.0
 - GPIO pin definitions for new camera models
 - Modify command args in settings.json for upload port
 - OTA give up on a stalled OTA after 30s, not 300 reads [#25177](https://github.com/arendst/Tasmota/issues/25177)
@@ -210,9 +211,11 @@ The latter links can be used for OTA upgrades too like ``OtaUrl https://ota.tasm
 - ESP32 `UfsServe` (`UFILESYS_STATIC_SERVING`) compilation, and reject `..` in served paths [#25211](https://github.com/arendst/Tasmota/issues/25211)
 - ESP32 Shutter compilation without `USE_ENERGY_SENSOR` [#25356](https://github.com/arendst/Tasmota/issues/25356)
 - ESP32 initial I2C timeout on restart [#25384](https://github.com/arendst/Tasmota/issues/25384)
+- ESP32 fix boot loop in delay() with toolchain 15.3 (follow-up #25237) [#25393](https://github.com/arendst/Tasmota/issues/25393)
 - Ethernet share SPI bus 1 with drivers already using it [#25299](https://github.com/arendst/Tasmota/issues/25299)
 - MiEL HVAC Modbus no response timeouts now serves the RS485 slave from its own task [#25157](https://github.com/arendst/Tasmota/issues/25157)
 - MiEL HVAC Modbus mirror total energy to holding register 40027 [#25214](https://github.com/arendst/Tasmota/issues/25214)
+- MiEL HVAC set the vertical vane to auto for AirDirection and restore the vanes on off [#25391](https://github.com/arendst/Tasmota/issues/25391)
 - ESP32-S3 RGB display permanent image shift after flash writes, DMA sync guard [#25194](https://github.com/arendst/Tasmota/issues/25194)
 - Wireguard reconnect when a dynamic DNS `Endpoint` changes IP [#25204](https://github.com/arendst/Tasmota/issues/25204)
 - WebAsync rare crash and race conditions [#25209](https://github.com/arendst/Tasmota/issues/25209)

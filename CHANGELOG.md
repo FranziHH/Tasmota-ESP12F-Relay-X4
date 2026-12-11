@@ -3,7 +3,22 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - Development
 
-## [16.0.0.7]
+## [16.0.0.8]
+### Added
+
+### Breaking Changed
+
+### Changed
+- ESP8266 platform update from 2026.11.00 to 2026.12.00 (#25395)
+- ESP32 Platform from 2026.11.51 to 2026.12.50, Framework (Arduino Core) v3.3.12-3 and IDF v5.5.5 (#25395)
+- GPIOViewer from v1.7.0 to v1.8.0
+
+### Fixed
+
+### Removed
+
+
+## [16.0.0.7] 20261210
 ### Added
 - Matter `MtrUpdate` accepts values with units for Temperature, Humidity, Pressure, Illuminance and HVAC (#25322)
 - TLS handshake timeout configurable (#25309)
@@ -13,8 +28,6 @@ All notable changes to this project will be documented in this file.
 - ESP8266 WebUI HTTP/1.1 keep-alive with `#define USE_WEBSERVER_KEEPALIVE`, disabled by default (#25363)
 - Range Extender allow Ethernet as the uplink on ESP32, add command `RgxEthernet 0/1` (#25354)
 - Optional filesystem favicon `/favicon.ico` with `#define USE_CUSTOM_FAVICON` (#25385)
-
-### Breaking Changed
 
 ### Changed
 - ESP32 compile NimBLE lib only when needed (#25330)
@@ -50,9 +63,8 @@ All notable changes to this project will be documented in this file.
 - ESP32 initial I2C timeout on restart (#25384)
 - PAJ7620 gesture sensor not being detected after a cold boot (power-up) (#25388)
 - PCF8574 Mode 1 out-of-bounds access and configuration handling (#25390)
-
-### Removed
-
+- MiEL HVAC set the vertical vane to auto for AirDirection and restore the vanes on off (#25391)
+- ESP32 fix boot loop in delay() with toolchain 15.3 (follow-up #25237) (#25393)
 
 ## [16.0.0.6] 20261120
 ### Added

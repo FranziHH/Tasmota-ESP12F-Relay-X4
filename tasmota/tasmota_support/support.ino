@@ -44,7 +44,7 @@ extern "C" void __real_delay(uint32_t ms);  // original function from Arduino Co
 // Keep the linker-wrapped delay entry independent of neighboring LTO code.
 // With Xtensa GCC 15.3, LTO can otherwise place this symbol inside the tail
 // of SettingsText(), so calls to delay() enter the wrong instruction stream.
-extern "C" __attribute__((noipa, used, aligned(16))) void __wrap_delay(uint32_t ms) {
+extern "C" __attribute__((noipa, used, section(".text.__wrap_delay"))) void __wrap_delay(uint32_t ms) {
 #ifdef USE_ESP32_WDT
   if (ms) { feedLoopWDT(); }
   __real_delay(ms);
@@ -1840,7 +1840,15 @@ bool RedPin(uint32_t pin) {            // Pin may be dangerous to change, displa
 #elif CONFIG_IDF_TARGET_ESP32S3
   return (33 <= pin) && (37 >= pin);   // ESP32S3: GPIOs 33..37 are usually used for PSRAM
 #elif CONFIG_IDF_TARGET_ESP32S31
-  return false;
+  return ((33 == pin) ||                 // USBP1_NO
+          (34 == pin) ||                 // USBP1_PO
+          (36 == pin) ||                 // Strapping pin VDD_SPI voltage
+          (37 == pin) ||                 // Strapping pin JTAG signal source
+         ((54 <= pin) && (57 >= pin)) || // JTAG pins
+          (58 == pin) ||                 // UART0_TXD_PAD
+          (59 == pin) ||                 // UART0_RXD_PAD
+          (60 == pin) ||                 // Strapping pin chip boot mode / ROM message printing
+          (61 == pin));                  // Strapping pin chip boot mode
 #else   // ESP32 red pins are 6-11 for original ESP32, other models like PICO are not impacted if flash pins are condfigured
   // PICO can also have 16/17/18/23 not available
   return ((6 <= pin) && (11 >= pin)) || (16 == pin) || (17 == pin);  // TODO adapt depending on the exact type of ESP32
