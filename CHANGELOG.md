@@ -9,9 +9,11 @@ All notable changes to this project will be documented in this file.
 ### Breaking Changed
 
 ### Changed
+- VID6608 library from v1.2 to v1.3 fixing several craches using RMT (#25436)
 
 ### Fixed
 - HRG15 stops reporting data some minutes after a restart (#25422)
+- Command `Power0 2` is switching an interlocked relay on before the other is off (#25431)
 
 ### Removed
 
