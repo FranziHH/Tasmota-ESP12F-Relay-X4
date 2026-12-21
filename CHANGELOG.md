@@ -5,16 +5,21 @@ All notable changes to this project will be documented in this file.
 
 ## [16.1.0.1]
 ### Added
+- Command `EthSpiFreq 0..63` to set SPI Ethernet clock in MHz, 0 = default 20MHz
 
 ### Breaking Changed
 
 ### Changed
 - VID6608 library from v1.2 to v1.3 fixing several craches using RMT (#25436)
-- LVGL library from v9.6.0 to v9.6.1
+- LVGL library from v9.6.0 to v9.6.1 (#25444)
 
 ### Fixed
 - HRG15 stops reporting data some minutes after a restart (#25422)
 - Command `Power0 2` is switching an interlocked relay on before the other is off (#25431)
+- Berry TFLite crash in esp_nn int8 softmax from uninitialized scratch buffer index (#25410)
+- Discovery relay function order (#25440)
+- ESP32 compile with idf 6.x based framework and warnings with newer toolchain (#25442)
+- Hue crash in `HueNotImplemented()` (#25445)
 
 ### Removed
 
@@ -43,6 +48,7 @@ All notable changes to this project will be documented in this file.
 - ADS1115 optimized driver and removed extensive waiting. (#25405)
 - ESP32 make ntp poll asynchronous (#25411)
 - LoRa put radio into sleep before DeepSleep (#25417)
+- Berry TensorFlow Lite tensor arena allocated in PSRAM when available instead of on the task stack
 
 ### Fixed
 - MiEL HVAC offer air direction only while i-See control is active (#25396)
