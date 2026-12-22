@@ -335,6 +335,10 @@ bool AdcGetSettings(uint32_t channel) {
       AdcSaveSettings(channel);                 // Add pin
     }
   }
+  if ((GPIO_ADC_JOY == Adc[channel].type) && (0 == Adc[channel].param[0])) {
+    Adc[channel].param[0] = ANALOG_JOYSTICK_THRESHOLD;  // Used as divisor so never 0
+    AdcSaveSettings(channel);                   // Replace stored 0
+  }
   return (Adc[channel].type == adc_type);
 }
 
@@ -1031,8 +1035,8 @@ void CmndAdcGpio(void) {
 #endif
     if (XdrvMailbox.index == Adc[channel].pin) {
       XdrvMailbox.index = channel +1;
+      char data[64];                          // Used by CmndAdcParam through XdrvMailbox.data
       if (XdrvMailbox.data_len) {
-        char data[64];
         snprintf_P(data, sizeof(data), PSTR("1,%s"), XdrvMailbox.data);
         XdrvMailbox.data = data;
         XdrvMailbox.data_len = strlen(data);
@@ -1063,7 +1067,7 @@ void CmndAdcParam(void) {
     if (XdrvMailbox.data_len) {
       AdcGetSettings(channel);
       if (ArgC() > 2) {  // Process parameter entry
-        char argument[XdrvMailbox.data_len];
+        char argument[XdrvMailbox.data_len +1];
         Adc[channel].param[0] = strtol(ArgV(argument, 2), nullptr, 10);             // param1 = int
         Adc[channel].param[1] = strtol(ArgV(argument, 3), nullptr, 10);             // param2 = int
         if ((GPIO_ADC_INPUT == adc_type) ||
