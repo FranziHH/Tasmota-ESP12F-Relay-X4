@@ -12,8 +12,9 @@ All notable changes to this project will be documented in this file.
 - PCA9538 8-bit I/O expander support to xdrv_69 (#25426)
 - KNX an optional Read flag for relay status group addresses (#25481)
 - Command `TCPStatus` to report TCP bridge listener and client state (#25492)
-- Command `DisplayChar` for HD44780 LCD custom characters (#25497)
+- Command `DisplayChar` for HD44780 LCD and MAX7219 8x8 matrix custom characters (#25497, #25502)
 - Support for SONOFF Dongle-M profile using Tasmota32 and Autoconf (#25493)
+- Berry `light.scheme()` to get or set the light scheme (#25503)
 
 ### Breaking Changed
 
@@ -25,6 +26,8 @@ All notable changes to this project will be documented in this file.
 - ESP8266 reduce flash and IRAM usage (#25474)
 - ESP8266 double to float math (#25478)
 - ESP32 use integer math for the WS2812 gradient range (#25479)
+- ESP32 reduce flash and IRAM usage (#25501)
+- Allocate shutter data only if enabled and fix saved relay of shutter 1 (#25500)
 
 ### Fixed
 - HRG15 stops reporting data some minutes after a restart (#25422)
@@ -59,6 +62,8 @@ All notable changes to this project will be documented in this file.
 - ESP32 DS18x20 ROM sorting and cached temperature lookup (#25495)
 - Shutter command lost while another one waits for the motor to stop (#25486)
 - TuyaMCU `TuyaEnumList 1,1` overwrites Relay1 mapping (fnId 11/dpId 1), regression from v16.0.0.2 (#25490)
+- WebUI bug in root actions and Referer validation for mDNS hostnames and custom ports
+- ESP32-P4 CSI webcam WebRTC crash on malformed DTLS handshake and missing web password check on offer
 
 ### Removed
 
